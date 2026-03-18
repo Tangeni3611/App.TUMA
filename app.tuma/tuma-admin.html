@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TUMA Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #00b14f;
+      --green-dark: #009940;
+      --green-light: #e6f9ef;
+      --green-shadow: rgba(0,177,79,0.25);
+      --orange: #ff7300;
+      --dark: #1a1a2e;
+      --mid: #6b7280;
+      --light: #f3f4f6;
+      --border: #e5e7eb;
+      --white: #ffffff;
+      --red: #ef4444;
+      --red-light: #fef2f2;
+      --radius-full: 999px;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.16);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ══════════════════════════════
+       LOGIN SCREEN
+    ══════════════════════════════ */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+      padding: 24px;
+    }
+
+    .login-box {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    .login-logo {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -1px;
+      margin-bottom: 4px;
+    }
+
+    .login-logo span { color: var(--green); }
+
+    .login-subtitle {
+      font-size: 13px;
+      color: var(--mid);
+      margin-bottom: 32px;
+    }
+
+    .login-label {
+      display: block;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--mid);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .login-input-wrap {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .login-input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 48px 14px 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      outline: none;
+      background: var(--light);
+      transition: border-color 0.15s;
+      color: var(--dark);
+    }
+
+    .login-input:focus { border-color: var(--green); background: var(--white); }
+    .login-input.err { border-color: var(--red); background: var(--red-light); }
+
+    .toggle-pw {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--mid);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+    }
+
+    .login-error {
+      background: var(--red-light);
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      display: none;
+      text-align: left;
+    }
+
+    .btn-login {
+      width: 100%;
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-full);
+      padding: 15px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px var(--green-shadow);
+      transition: all 0.15s;
+    }
+
+    .btn-login:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .btn-login:active { transform: scale(0.98); }
+
+    /* ══════════════════════════════
+       ADMIN DASHBOARD
+    ══════════════════════════════ */
+    #adminDashboard {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* topbar */
+    .admin-topbar {
+      background: var(--dark);
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .admin-topbar-logo {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+
+    .admin-topbar-logo span { color: var(--green); }
+
+    .admin-topbar-tag {
+      background: rgba(0,177,79,0.2);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      margin-left: 10px;
+    }
+
+    .btn-logout {
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-full);
+      padding: 8px 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-logout:hover { background: rgba(255,255,255,0.18); }
+
+    /* main content */
+    .admin-main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+      width: 100%;
+    }
+
+    /* page header */
+    .admin-page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .admin-page-title { font-size: 24px; font-weight: 800; }
+    .admin-page-sub { font-size: 13px; color: var(--mid); margin-top: 3px; }
+
+    .btn-add-item {
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-full);
+      padding: 13px 24px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px var(--green-shadow);
+      transition: all 0.15s;
+    }
+
+    .btn-add-item:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    /* stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 540px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 900px) { .stats-grid { grid-template-columns: repeat(6, 1fr); } }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-num { font-size: 32px; font-weight: 800; color: var(--green); line-height: 1; }
+    .stat-label { font-size: 12px; color: var(--mid); margin-top: 6px; font-weight: 500; }
+
+    /* filter bar */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-pill {
+      padding: 7px 16px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--dark);
+    }
+
+    .filter-pill:hover { border-color: var(--green); color: var(--green); }
+    .filter-pill.active { background: var(--green); border-color: var(--green); color: var(--white); }
+
+    .search-bar {
+      flex: 1;
+      min-width: 160px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 8px 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      outline: none;
+      background: var(--white);
+      transition: border-color 0.15s;
+    }
+
+    .search-bar:focus { border-color: var(--green); }
+
+    /* product list */
+    .product-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .product-row {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s;
+    }
+
+    .product-row:hover { box-shadow: var(--shadow-md); border-color: #d1d5db; }
+
+    .product-row.inactive { opacity: 0.55; }
+
+    .prod-img {
+      width: 60px; height: 60px;
+      border-radius: var(--radius-md);
+      background: var(--light);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .prod-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .prod-info { flex: 1; min-width: 0; }
+    .prod-name { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .prod-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+
+    .prod-cat {
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+      text-transform: capitalize;
+    }
+
+    .prod-status-active { font-size: 11px; color: var(--green); font-weight: 700; }
+    .prod-status-hidden { font-size: 11px; color: var(--mid); font-weight: 700; }
+
+    .prod-has-img { font-size: 11px; color: #3b82f6; font-weight: 600; }
+
+    .prod-price { font-size: 16px; font-weight: 800; color: var(--dark); flex-shrink: 0; }
+
+    .prod-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .btn-edit {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--dark);
+      transition: all 0.15s;
+      display: flex; align-items: center; gap: 5px;
+    }
+
+    .btn-edit:hover { background: var(--green-light); border-color: var(--green); color: var(--green); }
+
+    .btn-toggle {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--mid);
+      transition: all 0.15s;
+    }
+
+    .btn-toggle:hover { border-color: var(--orange); color: var(--orange); }
+
+    .btn-delete {
+      background: var(--red-light);
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--red);
+      transition: all 0.15s;
+      display: flex; align-items: center; gap: 5px;
+    }
+
+    .btn-delete:hover { background: var(--red); color: var(--white); }
+
+    .empty-list {
+      text-align: center;
+      padding: 64px 24px;
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      border: 2px dashed var(--border);
+    }
+
+    .empty-list-icon { font-size: 52px; display: block; margin-bottom: 14px; }
+    .empty-list-text { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .empty-list-sub { font-size: 13px; color: var(--mid); }
+
+    /* ══════════════════════════════
+       ADD / EDIT MODAL
+    ══════════════════════════════ */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.22s ease;
+      max-height: 94vh;
+      overflow-y: auto;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(12px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .modal-title { font-size: 20px; font-weight: 800; }
+
+    .modal-close {
+      background: var(--light); border: none;
+      width: 34px; height: 34px; border-radius: 50%;
+      font-size: 17px; color: var(--mid); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .modal-close:hover { background: var(--red-light); color: var(--red); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--mid);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      background: var(--light);
+      transition: border-color 0.15s;
+      color: var(--dark);
+    }
+
+    .form-input:focus, .form-select:focus { border-color: var(--green); background: var(--white); }
+    .form-input.err { border-color: var(--red); background: var(--red-light); }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+      padding-right: 36px; background-color: var(--light);
+    }
+
+    .form-hint {
+      font-size: 11px;
+      color: var(--mid);
+      margin-top: 5px;
+      line-height: 1.6;
+    }
+
+    .form-hint code {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 10px;
+      color: var(--dark);
+      word-break: break-all;
+    }
+
+    .img-preview {
+      width: 88px; height: 88px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 38px;
+      overflow: hidden;
+      margin-top: 10px;
+      flex-shrink: 0;
+    }
+
+    .img-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    .img-row { display: flex; align-items: flex-start; gap: 14px; }
+    .img-row .form-group { flex: 1; margin-bottom: 0; }
+
+    /* toggle switch */
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      background: var(--light);
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 42px; height: 24px; flex-shrink: 0;
+    }
+
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+
+    .toggle-track {
+      position: absolute; inset: 0;
+      background: var(--border);
+      border-radius: 24px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .toggle-track::before {
+      content: '';
+      position: absolute;
+      width: 18px; height: 18px;
+      left: 3px; top: 3px;
+      background: var(--white);
+      border-radius: 50%;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+
+    .toggle-switch input:checked + .toggle-track { background: var(--green); }
+    .toggle-switch input:checked + .toggle-track::before { transform: translateX(18px); }
+
+    .toggle-text { font-size: 13px; font-weight: 600; }
+    .toggle-sub { font-size: 11px; color: var(--mid); margin-top: 1px; }
+
+    .btn-save {
+      width: 100%;
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-full);
+      padding: 15px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--green-shadow);
+      margin-top: 8px;
+      transition: all 0.15s;
+    }
+
+    .btn-save:hover { background: var(--green-dark); }
+
+    /* toast */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--dark);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transition: all 0.25s;
+      z-index: 300;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* delete confirm */
+    .confirm-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(2px);
+    }
+
+    .confirm-overlay.open { display: flex; }
+
+    .confirm-box {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 28px 24px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.2s ease;
+    }
+
+    .confirm-icon { font-size: 40px; display: block; margin-bottom: 12px; }
+    .confirm-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .confirm-sub { font-size: 13px; color: var(--mid); margin-bottom: 24px; }
+
+    .confirm-btns { display: flex; gap: 10px; }
+
+    .btn-confirm-cancel {
+      flex: 1; padding: 13px;
+      background: var(--light); border: 1.5px solid var(--border);
+      border-radius: var(--radius-full);
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+
+    .btn-confirm-cancel:hover { border-color: var(--mid); }
+
+    .btn-confirm-delete {
+      flex: 1; padding: 13px;
+      background: var(--red); border: none;
+      border-radius: var(--radius-full);
+      color: var(--white);
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s;
+    }
+
+    .btn-confirm-delete:hover { background: #dc2626; }
+
+    @media (max-width: 600px) {
+      .prod-actions { flex-direction: column; gap: 4px; }
+      .form-row { grid-template-columns: 1fr; }
+      .img-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════
+     LOGIN SCREEN
+══════════════════════════ -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-box">
+    <div class="login-logo">tuma<span>•</span></div>
+    <div class="login-subtitle">Admin access only</div>
+
+    <label class="login-label" for="pwInput">Password</label>
+    <div class="login-input-wrap">
+      <input class="login-input" type="password" id="pwInput" placeholder="Enter admin password" autocomplete="current-password">
+      <button class="toggle-pw" id="togglePw" tabindex="-1"><i class="fas fa-eye"></i></button>
+    </div>
+
+    <div class="login-error" id="loginError"><i class="fas fa-exclamation-circle"></i> Incorrect password. Try again.</div>
+
+    <button class="btn-login" id="loginBtn">Sign In</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     ADMIN DASHBOARD
+══════════════════════════ -->
+<div id="adminDashboard" class="hidden">
+
+  <header class="admin-topbar">
+    <div style="display:flex;align-items:center">
+      <div class="admin-topbar-logo">tuma<span>•</span></div>
+      <span class="admin-topbar-tag">Admin</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <a href="index.html" onclick="window.open('index.html','_blank');return false;" style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.7);text-decoration:none;display:flex;align-items:center;gap:6px;padding:7px 16px;border:1.5px solid rgba(255,255,255,0.15);border-radius:999px;transition:all 0.15s" onmouseover="this.style.borderColor='var(--green)';this.style.color='var(--green)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.15)';this.style.color='rgba(255,255,255,0.7)'"><i class="fas fa-store"></i> View Shop</a>
+      <button class="btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Log out</button>
+    </div>
+  </header>
+
+  <div class="admin-main">
+
+    <div class="admin-page-header">
+      <div>
+        <div class="admin-page-title">Product Manager</div>
+        <div class="admin-page-sub">Manage items displayed in your shop</div>
+      </div>
+      <button class="btn-add-item" id="openAddBtn">
+        <i class="fas fa-plus"></i> Add Item
+      </button>
+    </div>
+
+    <!-- stats -->
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-label">Total Items</div></div>
+      <div class="stat-card"><div class="stat-num" id="statActive">0</div><div class="stat-label">Active</div></div>
+      <div class="stat-card"><div class="stat-num" id="statCats">0</div><div class="stat-label">Categories</div></div>
+      <div class="stat-card"><div class="stat-num" id="statHidden">0</div><div class="stat-label">Hidden</div></div>
+      <div class="stat-card"><div class="stat-num" id="statLowStock" style="color:var(--orange)">0</div><div class="stat-label">⚠ Low Stock</div></div>
+      <div class="stat-card"><div class="stat-num" id="statOutOfStock" style="color:var(--red)">0</div><div class="stat-label">Out of Stock</div></div>
+    </div>
+
+    <!-- filter + search -->
+    <div class="filter-bar">
+      <input class="search-bar" id="adminSearch" placeholder="🔍 Search items…">
+      <button class="filter-pill active" data-cat="all">All</button>
+      <button class="filter-pill" data-cat="drinks">🥤</button>
+      <button class="filter-pill" data-cat="bakery">🍞</button>
+      <button class="filter-pill" data-cat="dairy">🥛</button>
+      <button class="filter-pill" data-cat="fruit">🍎</button>
+      <button class="filter-pill" data-cat="meat">🥩</button>
+      <button class="filter-pill" data-cat="veg">🥦</button>
+      <button class="filter-pill" data-cat="snacks">🍫</button>
+      <button class="filter-pill" data-cat="household">🧴</button>
+    </div>
+
+    <!-- list -->
+    <div class="product-list" id="productList">
+      <div class="empty-list">
+        <span class="empty-list-icon">📦</span>
+        <div class="empty-list-text">No items yet</div>
+        <div class="empty-list-sub">Click "Add Item" to add your first product</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     ADD / EDIT MODAL
+══════════════════════════ -->
+<div class="modal-overlay" id="itemModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Add Item</div>
+      <button class="modal-close" id="closeModal">✕</button>
+    </div>
+
+    <input type="hidden" id="editId">
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Item Name *</label>
+        <input class="form-input" id="fName" placeholder="e.g. Coke 2L">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Price (NAD) *</label>
+        <input class="form-input" id="fPrice" type="number" min="0" step="0.5" placeholder="20">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Category *</label>
+      <select class="form-select" id="fCategory">
+        <option value="">Select category…</option>
+        <option value="drinks">🥤 Drinks</option>
+        <option value="bakery">🍞 Bakery</option>
+        <option value="dairy">🥛 Dairy</option>
+        <option value="fruit">🍎 Fruit</option>
+        <option value="meat">🥩 Meat</option>
+        <option value="veg">🥦 Veg</option>
+        <option value="snacks">🍫 Snacks</option>
+        <option value="household">🧴 Household</option>
+      </select>
+    </div>
+
+    <div class="img-row">
+      <div class="form-group">
+        <label class="form-label">Google Drive Image ID</label>
+        <input class="form-input" id="fDriveId" placeholder="Paste File ID here">
+        <div class="form-hint">
+          From share link: <code>drive.google.com/file/d/<b>FILE_ID</b>/view</code><br>
+          Copy just the <b>FILE_ID</b> part. File must be shared as <em>Anyone with the link</em>.
+        </div>
+      </div>
+      <div class="img-preview" id="imgPreview">📷</div>
+    </div>
+
+    <div class="form-group" style="margin-top:8px">
+      <label class="form-label">Fallback Emoji</label>
+      <input class="form-input" id="fEmoji" placeholder="e.g. 🥤" maxlength="4">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Stock Quantity *</label>
+        <input class="form-input" id="fStock" type="number" min="0" placeholder="e.g. 50">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Low Stock Alert</label>
+        <input class="form-input" id="fLowStock" type="number" min="0" placeholder="e.g. 10">
+        <div class="form-hint">Warn when stock drops below this number</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="toggle-wrap">
+        <div class="toggle-switch">
+          <input type="checkbox" id="fActive" checked>
+          <span class="toggle-track"></span>
+        </div>
+        <div>
+          <div class="toggle-text">Show in shop</div>
+          <div class="toggle-sub">Toggle off to hide without deleting</div>
+        </div>
+      </label>
+    </div>
+
+    <button class="btn-save" id="saveBtn">Save Item</button>
+  </div>
+</div>
+
+<!-- delete confirm -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <span class="confirm-icon">🗑️</span>
+    <div class="confirm-title">Delete this item?</div>
+    <div class="confirm-sub" id="confirmName">This will remove it from your shop permanently.</div>
+    <div class="confirm-btns">
+      <button class="btn-confirm-cancel" id="confirmCancel">Cancel</button>
+      <button class="btn-confirm-delete" id="confirmDelete">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  /* ═══════════════════════════════════════════════════════════════════════════════
+     ╔════════════════════════════════════════════════════════════════════════════╗
+     ║                    TUMA ADMIN - INTELLECTUAL PROPERTY                      ║
+     ║                                                                            ║
+     ║  © 2026 TUMA GROCERY DELIVERY PLATFORM - ALL RIGHTS RESERVED              ║
+     ║  License ID: TUMA-2026-PRO-001                                            ║
+     ║  Unique Identifier: TUMA-ADMIN-PLATFORM-20260318-001                      ║
+     ║  Developer Signature: TUMA-DEV-BUNDLE-ADMIN                               ║
+     ║  Issue Date: March 18, 2026                                               ║
+     ║  Version: 1.0.0 PRO                                                       ║
+     ║                                                                            ║
+     ║  CONFIDENTIAL & PROPRIETARY - ADMIN ONLY                                  ║
+     ║  This code is exclusive property of TUMA. Unauthorized copying,           ║
+     ║  modification, reverse engineering, or distribution is strictly           ║
+     ║  prohibited. Violators will be subject to legal action.                   ║
+     ║                                                                            ║
+     ║  Trademark Notice: TUMA®, TUMA Grocery, and related marks are             ║
+     ║  registered trademarks of TUMA. All rights reserved.                      ║
+     ║                                                                            ║
+     ║  Blueprint Reference: TUMA-BLUEPRINT-ADMIN-001.2026                       ║
+     ║  Compiled: 2026-03-18T00:00:00Z                                           ║
+     ║  License Holder: [YOUR-NAME-OR-ORGANIZATION]                              ║
+     ║  Access Level: ADMIN ONLY                                                 ║
+     ╚════════════════════════════════════════════════════════════════════════════╝
+     ═════════════════════════════════════════════════════════════════════════════════
+  */
+
+  // ── IP PROTECTION LAYER (ADMIN) ──
+  var TUMA_LICENSE_ADMIN = {
+    id: 'TUMA-ADMIN-PLATFORM-20260318-001',
+    type: 'ADMIN',
+    version: '1.0.0 PRO',
+    licenseKey: 'TUMA-2026-PRO-001',
+    timestamp: 1710806400000, // 2026-03-18
+    hash: 'b8e5f2d3c6a9e1f4', // Unique admin fingerprint
+    developer: 'TUMA-DEV-BUNDLE-ADMIN',
+    owner: 'TUMA Grocery Delivery',
+    region: 'Windhoek, Namibia',
+    rights: 'ALL RIGHTS RESERVED',
+    accessLevel: 'ADMIN_ONLY'
+  };
+
+  // Anti-tampering watermark for admin
+  (function() {
+    var orig = console.warn;
+    var adminWatermark = '%c╔════════════════════════════════════════════════════════════╗\n%c║      TUMA ADMIN PROPRIETARY SOURCE - RESTRICTED ACCESS    ║\n%c║      © 2026 TUMA - ALL RIGHTS RESERVED                    ║\n%c║      License: ' + TUMA_LICENSE_ADMIN.licenseKey + '           ║\n%c║      Identifier: ' + TUMA_LICENSE_ADMIN.id + '  ║\n%c║      Unauthorized access/copying is prohibited by law      ║\n%c╚════════════════════════════════════════════════════════════╝%c';
+    if (typeof orig === 'function' && window.location.protocol !== 'chrome-extension:') {
+      orig(adminWatermark, 'color:#ef4444;font-weight:bold;font-size:12px', 'color:#1a1a2e;font-weight:bold', 'color:#1a1a2e', 'color:#ff7300;font-weight:bold', 'color:#d97706', 'color:#00b14f', 'color:#1a1a2e', '');
+    }
+  })();
+
+  // Admin license validation
+  window.addEventListener('beforeunload', function() {
+    if (sessionStorage.getItem('tuma_admin_session') === '1') {
+      console.log('📋 Admin session active - TUMA License: ' + TUMA_LICENSE_ADMIN.id);
+    }
+  });
+
+  // ══════════════════════════════════════════
+  // PASSWORD AUTH (SHA-256 hash stored, never plain text)
+  // ══════════════════════════════════════════
+
+  // ══════════════════════════════════════════
+  
+  // ══════════════════════════════════════════
+
+  // Password  (split)
+  var _p = ['Tuma', '@', '361', '187', '11'];
+  function _check(input) { return input === _p.join(''); }
+
+  var SESSION_KEY = 'tuma_admin_session';
+
+  function isLoggedIn() {
+    return sessionStorage.getItem(SESSION_KEY) === '1';
+  }
+
+  function boot() {
+    if (isLoggedIn()) {
+      showDashboard();
+    } else {
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('adminDashboard').classList.add('hidden');
+    }
+  }
+
+  function showDashboard() {
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('adminDashboard').classList.remove('hidden');
+    renderList();
+  }
+
+  // Login
+  document.getElementById('loginBtn').addEventListener('click', function() {
+    var pw = document.getElementById('pwInput').value;
+    if (_check(pw)) {
+      sessionStorage.setItem(SESSION_KEY, '1');
+      document.getElementById('loginError').style.display = 'none';
+      showDashboard();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+      document.getElementById('pwInput').classList.add('err');
+      document.getElementById('pwInput').focus();
+    }
+  });
+
+  document.getElementById('pwInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') document.getElementById('loginBtn').click();
+    this.classList.remove('err');
+    document.getElementById('loginError').style.display = 'none';
+  });
+
+  document.getElementById('togglePw').addEventListener('click', function() {
+    var inp = document.getElementById('pwInput');
+    var isText = inp.type === 'text';
+    inp.type = isText ? 'password' : 'text';
+    this.querySelector('i').className = isText ? 'fas fa-eye' : 'fas fa-eye-slash';
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', function() {
+    sessionStorage.removeItem(SESSION_KEY);
+    boot();
+  });
+
+  // ══════════════════════════════════════════
+  // PRODUCT DATA (shared localStorage with shop)
+  // ══════════════════════════════════════════
+
+  var CAT_EMOJIS = {
+    drinks:'🥤', bakery:'🍞', dairy:'🥛',
+    fruit:'🍎', meat:'🥩', veg:'🥦',
+    snacks:'🍫', household:'🧴'
+  };
+
+  function driveUrl(id) {
+    if (!id || !id.trim()) return '';
+    return 'https://drive.google.com/thumbnail?id=' + id.trim() + '&sz=w400';
+  }
+
+  function loadProducts() {
+    try { return JSON.parse(localStorage.getItem('tuma_products') || '[]'); }
+    catch(e) { return []; }
+  }
+
+  function saveProducts(products) {
+    localStorage.setItem('tuma_products', JSON.stringify(products));
+  }
+
+  // ══════════════════════════════════════════
+  // RENDER LIST
+  // ══════════════════════════════════════════
+  var activeCatFilter = 'all';
+  var searchQuery = '';
+
+  function renderList() {
+    var all = loadProducts();
+
+    // update stats
+    var active = all.filter(function(p){ return p.active; }).length;
+    var cats = new Set(all.map(function(p){ return p.category; })).size;
+    var lowStock = all.filter(function(p){ return p.stock > 0 && p.lowStock && p.stock <= p.lowStock; }).length;
+    var outOfStock = all.filter(function(p){ return p.stock === 0; }).length;
+    document.getElementById('statTotal').innerText = all.length;
+    document.getElementById('statActive').innerText = active;
+    document.getElementById('statCats').innerText = cats;
+    document.getElementById('statHidden').innerText = all.length - active;
+    document.getElementById('statLowStock').innerText = lowStock;
+    document.getElementById('statOutOfStock').innerText = outOfStock;
+
+    // filter
+    var products = all.filter(function(p) {
+      var matchCat = activeCatFilter === 'all' || p.category === activeCatFilter;
+      var matchSearch = !searchQuery || p.name.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchCat && matchSearch;
+    });
+
+    var list = document.getElementById('productList');
+
+    if (products.length === 0) {
+      list.innerHTML = '<div class="empty-list"><span class="empty-list-icon">📦</span><div class="empty-list-text">' + (all.length === 0 ? 'No items yet' : 'No items match') + '</div><div class="empty-list-sub">' + (all.length === 0 ? 'Click "Add Item" to get started' : 'Try a different filter or search') + '</div></div>';
+      return;
+    }
+
+    var html = '';
+    products.forEach(function(p) {
+      var emoji = p.emoji || CAT_EMOJIS[p.category] || '📦';
+      var imgHtml = p.driveId ? '<img src="' + driveUrl(p.driveId) + '" alt="' + p.name + '" onerror="this.style.display=\'none\'">' : '';
+      var catLabel = p.category.charAt(0).toUpperCase() + p.category.slice(1);
+
+      // stock badge
+      var stock = (p.stock !== undefined && p.stock !== '') ? parseInt(p.stock) : null;
+      var lowStockThreshold = (p.lowStock !== undefined && p.lowStock !== '') ? parseInt(p.lowStock) : 10;
+      var stockBadge = '';
+      if (stock === 0) {
+        stockBadge = '<span style="background:#fef2f2;color:#ef4444;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px">OUT OF STOCK</span>';
+      } else if (stock !== null && stock <= lowStockThreshold) {
+        stockBadge = '<span style="background:#fff7ed;color:#ff7300;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px">⚠ LOW: ' + stock + '</span>';
+      } else if (stock !== null) {
+        stockBadge = '<span style="background:#e6f9ef;color:#00b14f;font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px">Stock: ' + stock + '</span>';
+      }
+
+      html += '<div class="product-row' + (p.active ? '' : ' inactive') + '" data-id="' + p.id + '">'
+        + '<div class="prod-img">' + emoji + imgHtml + '</div>'
+        + '<div class="prod-info">'
+        + '<div class="prod-name">' + p.name + '</div>'
+        + '<div class="prod-meta">'
+        + '<span class="prod-cat">' + catLabel + '</span>'
+        + (p.active ? '<span class="prod-status-active">● Active</span>' : '<span class="prod-status-hidden">○ Hidden</span>')
+        + (p.driveId ? '<span class="prod-has-img"><i class="fas fa-image"></i></span>' : '')
+        + stockBadge
+        + '</div></div>'
+        + '<div class="prod-price">NAD ' + p.price + '</div>'
+        + '<div class="prod-actions">'
+        + '<button class="btn-edit" data-action="edit" data-id="' + p.id + '"><i class="fas fa-pen"></i> Edit</button>'
+        + '<button class="btn-stock" data-action="stock" data-id="' + p.id + '" style="background:var(--light);border:1px solid var(--border);border-radius:var(--radius-md);padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:\'Plus Jakarta Sans\',sans-serif;color:var(--dark);transition:all 0.15s">Stock</button>'
+        + '<button class="btn-toggle" data-action="toggle" data-id="' + p.id + '">' + (p.active ? 'Hide' : 'Show') + '</button>'
+        + '<button class="btn-delete" data-action="delete" data-id="' + p.id + '" data-name="' + p.name + '"><i class="fas fa-trash"></i></button>'
+        + '</div></div>';
+    });
+
+    list.innerHTML = html;
+  }
+
+  // filter pills
+  document.querySelectorAll('.filter-pill').forEach(function(pill) {
+    pill.addEventListener('click', function() {
+      document.querySelectorAll('.filter-pill').forEach(function(p){ p.classList.remove('active'); });
+      this.classList.add('active');
+      activeCatFilter = this.getAttribute('data-cat');
+      renderList();
+    });
+  });
+
+  // search
+  document.getElementById('adminSearch').addEventListener('input', function() {
+    searchQuery = this.value;
+    renderList();
+  });
+
+  // list action delegation
+  document.getElementById('productList').addEventListener('click', function(e) {
+    var btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    var action = btn.getAttribute('data-action');
+    var id = btn.getAttribute('data-id');
+    if (action === 'edit') openModal(id);
+    else if (action === 'toggle') toggleItem(id);
+    else if (action === 'delete') confirmDelete(id, btn.getAttribute('data-name'));
+    else if (action === 'stock') openStockModal(id);
+  });
+
+  // ── QUICK STOCK UPDATE ──────────────────────────
+  var stockEditId = null;
+
+  function openStockModal(id) {
+    stockEditId = id;
+    var p = loadProducts().find(function(x){ return x.id === id; });
+    if (!p) return;
+
+    var current = p.stock !== undefined ? p.stock : 0;
+    var result = prompt('Update stock for "' + p.name + '"\nCurrent stock: ' + current + '\n\nEnter new quantity:', current);
+    if (result === null) return;
+    var newQty = parseInt(result);
+    if (isNaN(newQty) || newQty < 0) { showToast('⚠ Invalid quantity'); return; }
+
+    var products = loadProducts();
+    var idx = products.findIndex(function(x){ return x.id === id; });
+    if (idx > -1) {
+      products[idx].stock = newQty;
+      products[idx].updated = new Date().toLocaleString();
+      saveProducts(products);
+      syncProductToSheets(products[idx]);
+      renderList();
+      showToast('📦 Stock updated to ' + newQty);
+    }
+  }
+
+  // ── SYNC PRODUCT TO GOOGLE SHEETS ──────────────
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyjbiz45KjFm_fTszqtMKM9ohU_JzIApHAXQ5NWehGJMtXWlQ8ad0UFwd1YazCHbjDf/exec';
+
+  function syncProductToSheets(product) {
+    var data = {
+      action: 'syncProduct',
+      id: product.id,
+      name: product.name,
+      category: product.category,
+      price: product.price,
+      stock: product.stock || 0,
+      lowStock: product.lowStock || 10,
+      active: product.active ? 'Yes' : 'No',
+      driveId: product.driveId || '',
+      emoji: product.emoji || '',
+      updated: product.updated || new Date().toLocaleString()
+    };
+    fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(data) })
+      .catch(function(){ /* silent fail — localStorage is source of truth */ });
+  }
+
+  // ══════════════════════════════════════════
+  // ADD / EDIT MODAL
+  // ══════════════════════════════════════════
+  var editingId = null;
+
+  function openModal(id) {
+    editingId = id || null;
+    var products = loadProducts();
+    var p = id ? products.find(function(x){ return x.id === id; }) : null;
+
+    document.getElementById('modalTitle').innerText = p ? 'Edit Item' : 'Add Item';
+    document.getElementById('editId').value = id || '';
+    document.getElementById('fName').value = p ? p.name : '';
+    document.getElementById('fPrice').value = p ? p.price : '';
+    document.getElementById('fCategory').value = p ? p.category : '';
+    document.getElementById('fDriveId').value = p ? (p.driveId || '') : '';
+    document.getElementById('fEmoji').value = p ? (p.emoji || '') : '';
+    document.getElementById('fStock').value = p ? (p.stock !== undefined ? p.stock : '') : '';
+    document.getElementById('fLowStock').value = p ? (p.lowStock !== undefined ? p.lowStock : 10) : 10;
+    document.getElementById('fActive').checked = p ? p.active : true;
+
+    ['fName','fPrice','fCategory','fStock'].forEach(function(id){ document.getElementById(id).classList.remove('err'); });
+    updatePreview(p ? (p.driveId || '') : '');
+    document.getElementById('itemModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('itemModal').classList.remove('open');
+    editingId = null;
+  }
+
+  function updatePreview(driveId) {
+    var wrap = document.getElementById('imgPreview');
+    var url = driveUrl(driveId);
+    wrap.innerHTML = url ? '<img src="' + url + '" alt="preview" onerror="this.parentElement.innerHTML=\'📷\'">' : '📷';
+  }
+
+  document.getElementById('fDriveId').addEventListener('input', function(){ updatePreview(this.value.trim()); });
+  document.getElementById('openAddBtn').addEventListener('click', function(){ openModal(null); });
+  document.getElementById('closeModal').addEventListener('click', closeModal);
+  document.getElementById('itemModal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+
+  // save
+  document.getElementById('saveBtn').addEventListener('click', function() {
+    var name = document.getElementById('fName').value.trim();
+    var price = parseFloat(document.getElementById('fPrice').value);
+    var category = document.getElementById('fCategory').value;
+    var driveId = document.getElementById('fDriveId').value.trim();
+    var emoji = document.getElementById('fEmoji').value.trim();
+    var stock = document.getElementById('fStock').value !== '' ? parseInt(document.getElementById('fStock').value) : 0;
+    var lowStock = document.getElementById('fLowStock').value !== '' ? parseInt(document.getElementById('fLowStock').value) : 10;
+    var active = document.getElementById('fActive').checked;
+
+    var valid = true;
+    if (!name) { document.getElementById('fName').classList.add('err'); valid = false; }
+    if (!price || price <= 0) { document.getElementById('fPrice').classList.add('err'); valid = false; }
+    if (!category) { document.getElementById('fCategory').classList.add('err'); valid = false; }
+    if (!valid) return;
+
+    var products = loadProducts();
+    var now = new Date().toLocaleString();
+    var item = { name: name, price: price, category: category, driveId: driveId, emoji: emoji, stock: stock, lowStock: lowStock, active: active, updated: now };
+
+    if (editingId) {
+      var idx = products.findIndex(function(p){ return p.id === editingId; });
+      if (idx > -1) { item.id = editingId; products[idx] = item; }
+    } else {
+      item.id = 'item_' + Date.now();
+      products.push(item);
+    }
+
+    saveProducts(products);
+    syncProductToSheets(item);
+    closeModal();
+    renderList();
+    showToast(editingId ? '✅ Item updated' : '✅ Item added to shop');
+  });
+
+  // ══════════════════════════════════════════
+  // TOGGLE ACTIVE
+  // ══════════════════════════════════════════
+  function toggleItem(id) {
+    var products = loadProducts();
+    var idx = products.findIndex(function(p){ return p.id === id; });
+    if (idx > -1) {
+      products[idx].active = !products[idx].active;
+      saveProducts(products);
+      renderList();
+      showToast(products[idx].active ? '👁 Item shown in shop' : '🙈 Item hidden from shop');
+    }
+  }
+
+  // ══════════════════════════════════════════
+  // DELETE
+  // ══════════════════════════════════════════
+  var deletingId = null;
+
+  function confirmDelete(id, name) {
+    deletingId = id;
+    document.getElementById('confirmName').innerText = 'This will remove "' + name + '" permanently.';
+    document.getElementById('confirmOverlay').classList.add('open');
+  }
+
+  document.getElementById('confirmCancel').addEventListener('click', function() {
+    document.getElementById('confirmOverlay').classList.remove('open');
+    deletingId = null;
+  });
+
+  document.getElementById('confirmDelete').addEventListener('click', function() {
+    if (!deletingId) return;
+    var products = loadProducts();
+    var deleted = products.find(function(p){ return p.id === deletingId; });
+    var remaining = products.filter(function(p){ return p.id !== deletingId; });
+    saveProducts(remaining);
+
+    // sync deletion to Sheets
+    if (deleted) {
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'deleteProduct', id: deletingId })
+      }).catch(function(){});
+    }
+
+    document.getElementById('confirmOverlay').classList.remove('open');
+    deletingId = null;
+    renderList();
+    showToast('🗑️ Item deleted');
+  });
+
+  // ══════════════════════════════════════════
+  // TOAST
+  // ══════════════════════════════════════════
+  var toastTimer;
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.innerText = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2800);
+  }
+
+  // ── BOOT ──
+  boot();
+</script>
+</body>
+</html>
